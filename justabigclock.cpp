@@ -22,7 +22,6 @@ static Config g_config;
 static std::string g_lastText;
 static GtkWidget* g_window = nullptr;
 static GtkWidget* g_area = nullptr;
-static bool g_fullscreen = true;
 
 static std::string GetConfigPath() {
     std::string dir = std::string(g_get_user_config_dir()) + "/justabigclock";
@@ -174,19 +173,6 @@ static gboolean OnKey(GtkWidget*, GdkEventKey* event, gpointer) {
     guint key = gdk_keyval_to_lower(event->keyval);
     if (key == GDK_KEY_Escape || key == GDK_KEY_q) gtk_widget_destroy(g_window);
     else if (key == GDK_KEY_e) OpenConfigInEditor();
-    else if (key == GDK_KEY_f) {
-        g_fullscreen = !g_fullscreen;
-        if (g_fullscreen) gtk_window_fullscreen(GTK_WINDOW(g_window));
-        else gtk_window_unfullscreen(GTK_WINDOW(g_window));
-    }
-    return TRUE;
-}
-
-// Wayland apps can't position themselves, so ask the compositor to drag the window
-static gboolean OnButton(GtkWidget*, GdkEventButton* event, gpointer) {
-    if (!g_fullscreen && event->button == 1)
-        gtk_window_begin_move_drag(GTK_WINDOW(g_window), event->button,
-                                   event->x_root, event->y_root, event->time);
     return TRUE;
 }
 
@@ -202,11 +188,9 @@ int main(int argc, char** argv) {
 
     g_area = gtk_drawing_area_new();
     gtk_container_add(GTK_CONTAINER(g_window), g_area);
-    gtk_widget_add_events(g_window, GDK_BUTTON_PRESS_MASK);
 
     g_signal_connect(g_area, "draw", G_CALLBACK(OnDraw), nullptr);
     g_signal_connect(g_window, "key-press-event", G_CALLBACK(OnKey), nullptr);
-    g_signal_connect(g_window, "button-press-event", G_CALLBACK(OnButton), nullptr);
     g_signal_connect(g_window, "destroy", G_CALLBACK(gtk_main_quit), nullptr);
 
     GFile* file = g_file_new_for_path(GetConfigPath().c_str());
