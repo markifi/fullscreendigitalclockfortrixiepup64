@@ -17,4 +17,4 @@ wget -O ~/.fonts/AtkinsonHyperlegibleMono-Light.ttf https://github.com/googlefon
 fc-cache -f
 
 g++ -std=c++17 -O2 fullscreendigitalclockfortrixiepup64.cpp -o fullscreendigitalclockfortrixiepup64 $(pkg-config --cflags --libs gtk+-3.0)
-exec ./trixiepup64```
+exec ./fullscreendigitalclockfortrixiepup64```
