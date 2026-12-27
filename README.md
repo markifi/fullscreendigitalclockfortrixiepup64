@@ -16,5 +16,5 @@ mkdir -p ~/.fonts
 wget -O ~/.fonts/AtkinsonHyperlegibleMono-Light.ttf https://github.com/googlefonts/atkinson-hyperlegible-next-mono/raw/refs/heads/main/fonts/ttf/AtkinsonHyperlegibleMono-Light.ttf
 fc-cache -f
 
-g++ -std=c++17 -O2 justabigclock.cpp -o justabigclock $(pkg-config --cflags --libs gtk+-3.0)
-exec ./justabigclock```
+g++ -std=c++17 -O2 fullscreendigitalclockfortrixiepup64.cpp -o fullscreendigitalclockfortrixiepup64 $(pkg-config --cflags --libs gtk+-3.0)
+exec ./trixiepup64```
