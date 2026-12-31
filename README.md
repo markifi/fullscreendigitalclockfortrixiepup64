@@ -1,3 +1,4 @@
+```bash
 apt update &&
 apt install -y --no-remove libc6 libc-bin libc-dev-bin libc6-dev linux-libc-dev &&
 apt install -y --no-remove libdbus-1-dev="$(dpkg-query -W -f='${Version}' libdbus-1-3:amd64)" libgtk-3-dev g++ pkgconf &&
@@ -7,3 +8,4 @@ wget -O ~/.fonts/AtkinsonHyperlegibleMono-Light.ttf https://github.com/googlefon
 fc-cache -f &&
 g++ -std=c++17 -O2 fullscreendigitalclockfortrixiepup64.cpp -o fullscreendigitalclockfortrixiepup64 $(pkg-config --cflags --libs gtk+-3.0) &&
 ./fullscreendigitalclockfortrixiepup64
+```
