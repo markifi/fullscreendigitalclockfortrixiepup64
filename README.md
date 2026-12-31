@@ -9,4 +9,4 @@ fc-cache -f &&
 g++ -std=c++17 -O2 fullscreendigitalclockfortrixiepup64.cpp -o fullscreendigitalclockfortrixiepup64 $(pkg-config --cflags --libs gtk+-3.0) &&
 ./fullscreendigitalclockfortrixiepup64
 ```
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a7902242-bf7e-42c4-8866-273c7ff0d07d" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/386aa172-5422-4be7-8c7e-ff4fc6abe04d" />
